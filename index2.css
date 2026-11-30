@@ -51,11 +51,7 @@ h3,
 h4,
 h5 {
   color: transparent;
-  background-image: linear-gradient(
-    to right,
-    var(--biogreen),
-    var(--scienceblue)
-  );
+  background-image: linear-gradient(to right, var(--g3), var(--scienceblue));
   -webkit-background-clip: text;
 }
 body {
@@ -93,34 +89,35 @@ body::after {
 .gridecontainer {
   display: grid;
   grid-template-rows: 70px repeat(22, 150px);
-  grid-template-columns: repeat(5, 243px);
+  grid-template-columns: repeat(6, 243px);
   grid-template-areas:
-    "nav nav nav nav nav  "
-    "header header header header header  "
-    "header header header header header  "
-    "header header header header header  "
-    "header header header header header  "
-    "header header header header header  "
-    " main main main main main "
-    " main main main main main "
-    " main main main main main "
-    " main main main main main "
-    " main main main main main "
-    " main main main main main "
-    " main main main main main "
-    " main main main main main "
-    " main main main main main "
-    " main main main main main "
-    " main main main main main "
-    " main main main main main "
-    " main main main main main "
-    " main main main main main "
-    "end end end end end "
-    "end end end end end"
-    "end end end end end ";
+    "nav nav nav nav nav nav "
+    "header header header header header header  "
+    "header header header header header header  "
+    "header header header header header header "
+    "header header header header header header  "
+    "header header header header header header "
+    " main main main main main main "
+    " main main main main main main "
+    " main main main main main main "
+    " main main main main main main "
+    " main main main main main main"
+    " main main main main main main "
+    " main main main main main main "
+    " main main main main main main "
+    " main main main main main main "
+    " main main main main main main "
+    " main main main main main main "
+    " main main main main main main "
+    " main main main main main main "
+    " main main main main main main "
+    "end end end end end end "
+    "end end end end end end"
+    "end end end end end end";
 
-  max-width: 1280px;
-  gap: 15px;
+  width: auto;
+  max-width: max-content;
+  gap: 1%;
   height: auto;
 }
 /* Navegation bar */
@@ -164,6 +161,7 @@ a {
   color: var(--t3);
   font-weight: bold;
   transition: 0.5s;
+  position: relative;
 }
 .drop_down {
   margin-left: 20px;
@@ -205,7 +203,7 @@ a {
   width: 99px;
   display: inline-block;
 }
-#shadow:hover {
+.box a:hover {
   text-shadow: 4px 1px 6px var(--scienceblue);
   transform: scale(1.03);
 }
@@ -214,10 +212,10 @@ a {
 }
 
 /* ---------------------moving line _---------------------- */
-#li_1::before {
+.linkcontainer a::before {
   content: "";
   position: absolute;
-  bottom: 10px;
+  bottom: -5px;
   display: inline-block;
   width: 0px;
   height: 3px;
@@ -225,100 +223,18 @@ a {
   transition-duration: 0.3s;
   transition-timing-function: linear;
   border-radius: 5px;
-  background-image: linear-gradient(
-    to right,
-    var(--biogreen),
-    var(--scienceblue)
-  );
-}
-#li_2::before {
-  content: "";
-  position: absolute;
-  bottom: 10px;
-  display: inline-block;
-  width: 0px;
-  height: 3px;
-  transition-property: width;
-  transition-duration: 0.3s;
-  transition-timing-function: linear;
-  border-radius: 5px;
-  background-image: linear-gradient(
-    to right,
-    var(--biogreen),
-    var(--scienceblue)
-  );
-}
-#li_3::before {
-  content: "";
-  position: absolute;
-  bottom: 10px;
-  display: inline-block;
-  width: 0px;
-  height: 3px;
-  transition-property: width;
-  transition-duration: 0.3s;
-  transition-timing-function: linear;
-  border-radius: 5px;
-  background-image: linear-gradient(
-    to right,
-    var(--biogreen),
-    var(--scienceblue)
-  );
-}
-#li_4::before {
-  content: "";
-  position: absolute;
-  bottom: 10px;
-  display: inline-block;
-  width: 0px;
-  height: 3px;
-  transition-property: width;
-  transition-duration: 0.3s;
-  transition-timing-function: linear;
-  border-radius: 5px;
-  background-image: linear-gradient(
-    to right,
-    var(--biogreen),
-    var(--scienceblue)
-  );
-}
-#li_5::before {
-  content: "";
-  position: absolute;
-  bottom: 10px;
-  display: inline-block;
-  width: 0px;
-  height: 3px;
-  transition-property: width;
-  transition-duration: 0.3s;
-  transition-timing-function: linear;
-  border-radius: 5px;
-  background-image: linear-gradient(
-    to right,
-    var(--biogreen),
-    var(--scienceblue)
-  );
+  background-image: linear-gradient(to right, var(--g3), var(--scienceblue));
 }
 
-#li_1:hover::before {
-  width: 68px;
+.linkcontainer a:hover::before {
+  width: 100%;
 }
-#li_2:hover::before {
-  width: 87.97px;
-}
-#li_3:hover::before {
-  width: 122px;
-}
-#li_4:hover::before {
-  width: 147px;
-}
-#li_5:hover::before {
-  width: 131.75px;
-}
+
 /* ---------------------------------------------- */
 
 /* Hero header */
 .herohead {
+ width: 100%;
   height: 100%;
   grid-area: header;
   align-items: center;
@@ -340,8 +256,8 @@ a {
 .right {
   position: relative;
   max-height: 1280px;
-  max-width: 633px;
-  border: inset 5px black;
+  width:100%;
+  border: 5px black;
   z-index: 1;
   flex: 2;
   border-top-left-radius: 300px;
@@ -385,7 +301,9 @@ a {
 }
 span {
   font-size: 39px;
-  color: var(--biogreen);
+  color: transparent;
+  background-image: linear-gradient(to right, var(--g3), var(--scienceblue));
+  -webkit-background-clip: text;
 }
 
 #title {
@@ -457,7 +375,9 @@ span {
   animation-fill-mode: forwards;
   animation-delay: 5.5s;
   font-weight: bold;
-  color: var(--biogreen);
+  color: transparent;
+  background-image: linear-gradient(180deg, var(--g3), var(--scienceblue));
+  -webkit-background-clip: text;
 }
 
 .words {
@@ -521,6 +441,10 @@ span {
   align-items: center;
   height: auto;
   width: 100%;
+  padding-right: 15%;
+  padding-left: 5%;
+ 
+
 }
 
 .video_container {
@@ -532,19 +456,80 @@ video {
   width: 100%;
   height: 500px;
 }
-.card_container {
+
+.container_1 {
   margin-top: 10%;
+  width: 100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
-  width: 100%;
-  height: auto;
-  justify-items: center;
   align-items: center;
 }
-
 .gride_line_1 {
+  /* margin-top: 31%; */
+  /* margin-bottom: 7%; */
+  width: 100%;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.value_box {
+ 
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 90%;
+  gap: 100px;
+  height: 70%;
+}
+.box_2 {
+  border: solid 1px var(--text-muted);
+  color: var(--text);
+  border-radius: 20%;
+  /* background-color: #2632386a; */
+  backdrop-filter: blur(5px);
+  width: 330px;
+  height: 67%;
+  text-align: center;
+  box-shadow: 0 0 20px 5px var(--scienceblue);
+}
+
+.box_2 div {
+  padding-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 70%;
+}
+.icon_1 {
+  fill: var(--g4);
+  stroke: var(--g3);
+  filter: drop-shadow(0 0 5px var(--biogreen));
+}
+.icon_2 {
+  fill: var(--o1);
+  stroke: var(--o4);
+  filter: drop-shadow(0 0 5px var(--chemorang));
+}
+.icon_3 {
+  fill: var(--b1);
+  stroke: var(--b2);
+  filter: drop-shadow(0 0 5px var(--scienceblue));
+}
+.icon_4 {
+  fill: var(--p1);
+  stroke: var(--p3);
+  filter: drop-shadow(0 0 5px var(--purple));
+}
+
+
+
+.gride_line_2 {
   /* margin-top: 7%; */
-  width: 80%;
+  width: 88%;
   height: 500px;
   display: grid;
   align-items: center;
@@ -554,16 +539,15 @@ video {
   grid-template-columns: 33% 33%;
   grid-template-rows: 100% 100%;
 }
-.gride_line_2 {
-  margin-top: 31%;
-  margin-bottom: 7%;
-  width: 100%;
-  height: 500px;
+.card_container {
+  margin-top: 4%;
   display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: auto;
+  justify-items: center;
   align-items: center;
-  justify-content: center;
 }
-
 .cards_1 {
   border-radius: 20px;
   box-shadow: 0 0 10px 0px #ffffff;
@@ -727,62 +711,7 @@ video {
   border-radius: 100%;
   z-index: 500;
 }
-.container_1 {
-  margin-top: 10%;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.value_box {
-  display: flex;
-  align-items: center;
-  justify-content: space-evenly;
-  width: 80%;
-  gap: 100px;
-  height: 70%;
-}
-.box_2 {
-  border: solid 1px var(--text-muted);
-  color: var(--text);
-  border-radius: 20%;
-  background-color: #2632386a;
-  backdrop-filter: blur(5px);
-  width: 330px;
-  height: 67%;
-  text-align: center;
-  box-shadow: 0 0 20px 5px var(--scienceblue);
-}
 
-.box_2 div {
-  padding-top: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 70%;
-}
-.icon_1 {
-  fill: var(--g4);
-  stroke: var(--g3);
-  filter: drop-shadow(0 0 5px var(--biogreen));
-}
-.icon_2 {
-  fill: var(--o1);
-  stroke: var(--o4);
-  filter: drop-shadow(0 0 5px var(--chemorang));
-}
-.icon_3 {
-  fill: var(--b1);
-  stroke: var(--b2);
-  filter: drop-shadow(0 0 5px var(--scienceblue));
-}
-.icon_4 {
-  fill: var(--p1);
-  stroke: var(--p3);
-  filter: drop-shadow(0 0 5px var(--purple));
-}
 /* .box_2:not(:last-child) {
   border-right: 1px solid var(--text);
 
