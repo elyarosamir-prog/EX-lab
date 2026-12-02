@@ -1,0 +1,106 @@
+/* Courses page styles. Loaded after ../index2.css, which provides the
+   design tokens (--scienceblue, --g3, --text-muted, ...) and base reset. */
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.courses-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 40px;
+  background-color: #020617a6;
+  border-bottom: solid 1px var(--text-muted);
+  backdrop-filter: blur(6px);
+}
+
+.courses-nav .brand {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.courses-nav a {
+  color: var(--t3);
+  font-size: 18px;
+  margin-left: 22px;
+  transition: color 0.2s ease;
+}
+
+.courses-nav a:hover {
+  color: var(--g3);
+}
+
+.courses-main {
+  flex: 1;
+  padding: 60px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.courses-main > h1 {
+  font-size: 44px;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.courses-sub {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 19px;
+  margin-bottom: 44px;
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.course-card {
+  background-color: #020617a6;
+  border: solid 1px var(--text-muted);
+  border-radius: 14px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--scienceblue);
+}
+
+.course-card .tag {
+  align-self: flex-start;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border: solid 1px var(--scienceblue);
+  color: var(--scienceblue);
+}
+
+.course-card h2 {
+  font-size: 24px;
+}
+
+.course-card p {
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1.55;
+  flex: 1;
+}
+
+.course-card .status {
+  font-size: 14px;
+  color: var(--g3);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
