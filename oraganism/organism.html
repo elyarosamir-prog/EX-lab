@@ -7,42 +7,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
     <link rel="stylesheet" href="organism.css" />
-  </head>
+      <link rel="stylesheet" href="../assets/site.css">
+</head>
   <body>
     <div class="gridecontainer">
-      <nav class="nav_bar">
-        <div id="big_1">
-          <h1>ex lAB</h1>
-        </div>
-
-        <div class="linkcontainer">
-          <a href="../index.html">Home</a>
-          <a href="../courses/index.html">courses</a>
-          <a href="../simulation/index.html">simulation</a>
-          <a href="../endcyclopedia/en.html">encyclopedia</a>
-          <a href="../community/index.html">community</a>
-        </div>
-
-        <div class="drop_down">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="55"
-            height="55"
-            fill="#ffffff"
-            class="bi bi-person-fill"
-            viewBox="0 0 16 16"
-          >
-            <path
-              d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"
-            />
-          </svg>
-          <div class="box">
-            <a class="log" href="../login_signup_page/login.html">log in</a>
-            <a href="../login_signup_page/login.html">sign up</a>
-            <a href="../login_signup_page/login.html" id="shadow">profile</a>
-          </div>
-        </div>
-      </nav>
+      <div id="exnav" class="exnav-host overlay" style="grid-area:nav"></div>
       <main class="home">
         <div class="page_links">
           <a class="link" href="#taxonomic">taxonomic statue</a>
@@ -302,5 +271,6 @@
         </div>
       </main>
     </div>
-  </body>
+      <script src="../assets/site.js" defer></script>
+</body>
 </html>

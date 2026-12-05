@@ -12,43 +12,11 @@
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>EX-lab Encyclopedia</title>
-  </head>
+      <link rel="stylesheet" href="../assets/site.css">
+</head>
   <body>
     <div class="gridecontainer">
-      <nav class="nav_bar">
-        <div id="big_1">
-          <h1>EX LAB</h1>
-        </div>
-        <div class="linkcontainer">
-          <a id="li_1" href="../index.html">Home</a>
-          <a id="li_2" href="../courses/index.html">courses</a>
-          <a id="li_3" href="../simulation/index.html">simulation</a>
-          <a id="li_4" href="en.html">encyclopedia</a>
-          <a id="li_5" href="../community/index.html">community</a>
-        </div>
-
-        <div class="drop_down">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="55"
-            height="55"
-            fill="#cfc8ff"
-            class="bi bi-person-fill"
-            viewBox="0 0 16 16"
-          >
-            <path
-              d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"
-            />
-          </svg>
-          <div class="box">
-            <a id="shadow" class="log" href="../login_signup_page/login.html"
-              >log in</a
-            >
-            <a id="shadow" href="../login_signup_page/login.html">sign up</a>
-            <a href="../login_signup_page/login.html" id="shadow">profile</a>
-          </div>
-        </div>
-      </nav>
+      <div id="exnav" class="exnav-host overlay" style="grid-area:nav"></div>
 
       <header>
         <div class="hero">
@@ -215,6 +183,7 @@
       </main>
     </div>
     <script src="card.js"></script>
-  </body>
+      <script src="../assets/site.js" defer></script>
+</body>
 </html>
 
