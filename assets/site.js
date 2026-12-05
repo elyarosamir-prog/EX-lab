@@ -129,6 +129,7 @@
     if (document.body.classList.contains("ex-home")) doc.dir = rtl ? "rtl" : "ltr";
     if (nav) nav.dir = rtl ? "rtl" : "ltr";
     $$("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+    $$("[data-i18n-ph]").forEach(function (el) { el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
     $$("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"))); });
     var lb = $("#exnLang");
     if (lb) { lb.textContent = t("lang_btn"); lb.setAttribute("aria-label", t("lang_aria")); }
@@ -167,16 +168,19 @@
         });
         b.addEventListener("pointerleave", function () { b.style.transform = ""; });
       });
-      // tilt cards
-      $$(".hx-card").forEach(function (c) {
-        c.addEventListener("pointermove", function (e) {
-          var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-          c.style.setProperty("--ry", ((x - 0.5) * 10).toFixed(2) + "deg");
-          c.style.setProperty("--rx", ((0.5 - y) * 10).toFixed(2) + "deg");
-          c.style.setProperty("--mx", (x * 100) + "%");
-          c.style.setProperty("--my", (y * 100) + "%");
-        });
-        c.addEventListener("pointerleave", function () { c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); });
+      // tilt cards (delegated, so cards rendered later also work)
+      document.addEventListener("pointermove", function (e) {
+        var c = e.target.closest && e.target.closest(".hx-card");
+        if (!c) return;
+        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        c.style.setProperty("--ry", ((x - 0.5) * 8).toFixed(2) + "deg");
+        c.style.setProperty("--rx", ((0.5 - y) * 8).toFixed(2) + "deg");
+        c.style.setProperty("--mx", (x * 100) + "%");
+        c.style.setProperty("--my", (y * 100) + "%");
+      });
+      document.addEventListener("pointerout", function (e) {
+        var c = e.target.closest && e.target.closest(".hx-card");
+        if (c && !c.contains(e.relatedTarget)) { c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); }
       });
     }
     // scroll reveal
@@ -315,6 +319,12 @@
       else requestAnimationFrame(frame);
     }).catch(function () { hero.classList.add("no-3d"); });
   }
+
+  /* ---------- public API for page scripts ---------- */
+  window.EXLAB = {
+    lang: function () { return lang; },
+    extend: function (o) { Object.keys(o).forEach(function (l) { T[l] = Object.assign(T[l] || {}, o[l]); }); applyLang(); }
+  };
 
   /* ---------- boot ---------- */
   function boot() {
