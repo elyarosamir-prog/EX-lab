@@ -24,7 +24,7 @@
       sub: "An interactive learning platform for microbiology, zoology and medicine, built around virtual lab simulations.",
       rotor: "Today you can take your place in the scientific world by",
       words: ["plore.", "perience.", "periment.", "lab."],
-      cta1: "Start exploring", cta2: "Browse courses",
+      cta1: "Start exploring", cta2: "Try the simulation",
       values: "Our core values",
       v1: "Scientific excellence", v1p: "Accurate, carefully reviewed scientific content.",
       v2: "Hands-on learning", v2p: "Virtual experiments that feel like the real lab.",
@@ -46,7 +46,7 @@
       sub: "منصة تعليمية تفاعلية لطلاب علوم الأحياء الدقيقة والحيوان والطب، مبنية على محاكاة معملية افتراضية.",
       rotor: "النهاردة تقدر تاخد مكانك في عالم العلم عن طريق",
       words: ["الاستكشاف.", "التجربة.", "الاختبار.", "المعمل."],
-      cta1: "ابدأ الاستكشاف", cta2: "تصفّح الدورات",
+      cta1: "ابدأ الاستكشاف", cta2: "جرّب المحاكاة",
       values: "قيمنا الأساسية",
       v1: "التميّز العلمي", v1p: "محتوى علمي دقيق ومراجَع بعناية.",
       v2: "التعلّم بالممارسة", v2p: "تجارب افتراضية تحاكي المعمل الحقيقي.",
@@ -69,7 +69,7 @@
   /* ---------- header ---------- */
   var ICON_USER = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg>';
   var PAGES = [
-    ["home", "index.html", ""], ["courses", "courses/index.html", "/courses/"], ["simulation", "simulation/index.html", "/simulation/"],
+    ["home", "index.html", ""], ["simulation", "simulation/index.html", "/simulation/"],
     ["encyclopedia", "endcyclopedia/en.html", "/endcyclopedia/"], ["community", "community/index.html", "/community/"]
   ];
   function activeKey() {
